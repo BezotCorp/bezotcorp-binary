@@ -1,4 +1,3 @@
-// projects/libraries/common_binary/src/serializer.rs
 //! Binary serializer implementation using serde
 
 use crate::BinaryError;

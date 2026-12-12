@@ -1,9 +1,13 @@
 [package]
-name = "common_binary"
+name = "bezotcorp-binary"
 version = "0.1.0"
 edition = "2024"
-description = "A binary for common utilities."
+description = "Binary persistence for Serde-compatible types with schema identifiers, versioned headers, and checksum verification."
 license = "Apache-2.0"
+repository = "https://github.com/BezotCorp/bezotcorp-binary"
+readme = "README.md"
+keywords = ["binary", "serde", "serialization", "persistence"]
+categories = ["encoding", "filesystem"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -1,27 +1,17 @@
-//! # common_binary
+//! Binary persistence for Serde-compatible types with schema identifiers, versioned headers, and checksum verification.
 //!
-//! Stable high-performance binary persistence ABI for the workspace.
+//! # Example
 //!
-//! Provides a single canonical binary persistence API that is:
-//! - **Performance-first**: Fast load/store, minimal allocations
-//! - **Safe**: Detects corruption and incompatibility early
-//! - **Backend-agnostic**: Implementation hidden behind the ABI
+//! ```
+//! use bezotcorp_binary::{BinaryDecode, BinaryEncode};
 //!
-//! ## Example
+//! let mut bytes = Vec::new();
 //!
-//! ```rust
-//! use common_binary::{BinaryOptions, BinaryEncode, BinaryDecode, write_binary, read_binary};
-//! use serde::{Serialize, Deserialize};
-//! use std::path::Path;
+//! 42_u32.encode_binary(&mut bytes).unwrap();
 //!
-//! #[derive(Debug, PartialEq, Serialize, Deserialize)]
-//! struct MyData {
-//!     value: u64,
-//!     name: String,
-//! }
+//! let value = u32::decode_binary(&bytes).unwrap();
 //!
-//! // BinaryEncode and BinaryDecode are automatically implemented
-//! // for any type that implements Serialize and Deserialize
+//! assert_eq!(value, 42);
 //! ```
 
 mod deserializer;
