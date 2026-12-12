@@ -1,0 +1,13 @@
+[package]
+name = "common_binary"
+version = "0.1.0"
+edition = "2024"
+description = "A binary for common utilities."
+license = "Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
