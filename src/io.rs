@@ -21,11 +21,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// # Example
 ///
 /// ```rust,no_run
-/// use common_binary::{BinaryOptions, write_binary};
+/// use bezotcorp_binary::{BinaryOptions, write_binary};
 /// # use serde::Serialize;
 /// # #[derive(Serialize)]
 /// # struct MyData;
-/// # fn example() -> Result<(), common_binary::BinaryError> {
+/// # fn example() -> Result<(), bezotcorp_binary::BinaryError> {
 /// let data = MyData;
 /// let opts = BinaryOptions {
 ///     magic: *b"MYDT",
@@ -95,11 +95,11 @@ pub fn write_binary<T: BinaryEncode>(
 /// # Example
 ///
 /// ```rust,no_run
-/// use common_binary::{BinaryOptions, read_binary};
+/// use bezotcorp_binary::{BinaryOptions, read_binary};
 /// # use serde::Deserialize;
 /// # #[derive(Deserialize)]
 /// # struct MyData;
-/// # fn example() -> Result<(), common_binary::BinaryError> {
+/// # fn example() -> Result<(), bezotcorp_binary::BinaryError> {
 /// let opts = BinaryOptions {
 ///     magic: *b"MYDT",
 ///     container_version: 1,
